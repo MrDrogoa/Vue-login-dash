@@ -1,7 +1,9 @@
 <script setup>
 // import ref para darle funciones
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 
+const router = useRouter();
 const form = ref({
   nombre: "",
   correo: "",
@@ -22,6 +24,9 @@ const handleSubmit = () => {
     // Limpiar el formulario
     form.value.nombre = "";
     form.value.correo = "";
+
+    // NAVEGAR DESPUÉS de guardar
+    router.push("/dash");
   }
 };
 </script>

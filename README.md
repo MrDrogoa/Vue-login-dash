@@ -82,4 +82,87 @@ src/
 
 ---
 
-Este proyecto me ayudó a entender los fundamentos de Vue 3, la comunicación entre componentes y cómo estructurar una aplicación moderna con Vite y Tailwind CSS.
+## 📚 Lo que aprendí el segundo día
+
+### 🛣️ **Configuración de Vue Router**
+- Instalé **Vue Router** con el comando `npm install vue-router`
+- Aprendí que Vue Router sirve para **gestionar la navegación** dentro de aplicaciones Vue de una sola página (SPA)
+- Me permite crear diferentes "páginas" sin recargar el navegador
+
+### 📁 **Organización con Views**
+- Creé la carpeta **`views/`** para organizar mejor mi aplicación
+- Creé **`FormViews.vue`** que contiene mi `LoginComponents`
+- Creé **`DashViews.vue`** que contiene mi `DashboardComponent`
+- Entendí que las **Views son contenedores** que organizan los componentes por página
+
+### 🛤️ **Configuración del Router**
+- Creé la carpeta **`router/`** con el archivo `index.js`
+- Configuré las rutas:
+  - `/form` → FormViews.vue
+  - `/dash` → DashViews.vue
+- Aprendí a importar y configurar `createRouter` y `createWebHistory`
+
+### 🔧 **Modificación de archivos principales**
+- **Modifiqué `main.js`** para que reconociera el router con `app.use(router)`
+- **Modifiqué `App.vue`** para usar `<RouterView />` que permite renderizar las rutas
+- Mantuve el **estado global** en `App.vue` con las funciones de envío y recibido
+
+### 🔄 **Comunicación entre Views y App.vue**
+**En FormViews.vue:**
+- Usé **`defineProps(['usuarios'])`** para recibir el array de usuarios de App.vue
+- Usé **`defineEmits(['usuario-registrado'])`** para enviar eventos hacia App.vue
+- Creé una **arrow function** `handleUsuarioRegistrado` para manejar el evento del LoginComponents
+- Conecté el componente: `<LoginComponents @usuario-registrado="handleUsuarioRegistrado" />`
+
+**En DashViews.vue:**
+- Creé una **constante con `defineProps(['usuarios'])`** para recibir el array
+- Pasé los datos al componente: `<DashboardComponent :usuarios="props.usuarios" />`
+
+### 🚀 **Solución del problema de navegación**
+**El problema:** Mi formulario no guardaba los datos porque tenía `<router-link>` en el botón
+
+**La solución:**
+- **Importé `useRouter`** de vue-router en LoginComponents
+- **Declaré el router** como función: `const router = useRouter()`
+- **Agregué navegación programática** en `handleSubmit()`:
+  ```js
+  router.push('/dash');
+  ```
+- **Quité el `<router-link>`** del botón para que el formulario se ejecutara correctamente
+
+### 🎯 **Flujo de navegación y datos logrado**
+```
+1. Usuario llena formulario en /form
+2. LoginComponents emite datos → FormViews
+3. FormViews reenvía datos → App.vue
+4. App.vue guarda en estado global
+5. Router navega a /dash programáticamente
+6. DashViews recibe datos de App.vue
+7. DashboardComponent muestra los datos en la tabla
+```
+
+### 🧠 **Conceptos nuevos dominados**
+- **Vue Router**: Navegación SPA sin recarga de página
+- **Views vs Components**: Organización por páginas vs funcionalidad
+- **Navegación programática**: `router.push()` para navegar desde código
+- **RouterView**: Contenedor dinámico que renderiza componentes según la ruta
+- **Flujo de datos con rutas**: Mantener estado mientras se navega entre páginas
+
+### 📂 **Estructura final del proyecto**
+```
+src/
+├── views/
+│   ├── FormViews.vue        # Página del formulario
+│   └── DashViews.vue        # Página del dashboard
+├── components/
+│   ├── LoginComponents.vue   # Componente de formulario
+│   └── DashboardComponent.vue # Componente de tabla
+├── router/
+│   └── index.js             # Configuración de rutas
+├── App.vue                  # Estado global + RouterView
+└── main.js                  # Configuración del router
+```
+
+---
+
+Este proyecto me ayudó a entender los fundamentos de Vue 3, la comunicación entre componentes, el sistema de rutas con Vue Router y cómo estructurar una aplicación moderna con Vite y Tailwind CSS.

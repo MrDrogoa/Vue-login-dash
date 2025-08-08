@@ -1,8 +1,6 @@
 <script setup>
 import { ref } from "vue";
-
-import LoginComponents from "./components/LoginComponents.vue";
-import DashboardComponent from "./components/DashboardComponent.vue";
+import { RouterView } from "vue-router";
 
 // Array reactivo para almacenar usuarios
 const usuarios = ref([]);
@@ -14,8 +12,7 @@ const agregarUsuario = (nuevoUsuario) => {
 </script>
 <template>
   <div>
-    <login-components @usuario-registrado="agregarUsuario" />
-    <dashboard-component :usuarios="usuarios" />
+    <RouterView :usuarios="usuarios" @usuario-registrado="agregarUsuario" />
   </div>
 </template>
 
